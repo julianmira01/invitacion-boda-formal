@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500" role="img" aria-labelledby="title desc">
+  <title id="title">Foto de prueba 02</title>
+  <desc id="desc">Imagen de ejemplo para reemplazar en la galeria.</desc>
+  <defs>
+    <linearGradient id="bg" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e4caa1"/>
+      <stop offset="1" stop-color="#7a8f75"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <path d="M0 280 Q300 180 600 280 T1200 280 V0 H0 Z" fill="#fff" fill-opacity="0.18"/>
+  <rect x="80" y="1110" width="1040" height="220" rx="24" fill="#f7f1e7" fill-opacity="0.86"/>
+  <text x="600" y="1228" text-anchor="middle" font-size="70" font-family="Georgia, serif" fill="#4f463e">Foto de prueba 02</text>
+  <text x="600" y="1290" text-anchor="middle" font-size="36" font-family="Arial, sans-serif" fill="#6a6056">Reemplazar por imagen final</text>
+</svg>

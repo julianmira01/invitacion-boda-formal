@@ -20,7 +20,6 @@
     <div class="page-bg" aria-hidden="true"></div>
 
     <header class="hero reveal">
-      <p class="eyebrow">Nos casamos</p>
       <h1>Julian <span>&</span> Luisa</h1>
       <p class="date">18 de octubre de 2026</p>
       <p class="quote">"Cada historia de amor es hermosa, pero la nuestra es nuestra favorita."</p>
@@ -54,46 +53,52 @@
         <h2 id="events-title">Nuestra boda</h2>
         <div class="event-grid">
           <article class="event-card">
-            <p class="event-kicker">Ceremonia</p>
-            <h3>Domingo 18 de octubre - 4:00 PM</h3>
-            <p>Parroquia San Miguel Arcangel</p>
-            <p>Bogota, Colombia</p>
-            <a class="link" href="#">Como llegar</a>
-          </article>
-          <article class="event-card">
-            <p class="event-kicker">Recepcion</p>
-            <h3>Domingo 18 de octubre - 6:30 PM</h3>
-            <p>Hacienda Los Robles</p>
-            <p>Cota, Cundinamarca</p>
-            <a class="link" href="#">Como llegar</a>
+            <h3>Domingo 18 de octubre - 3:00 PM</h3>
+            <p>Entre Arboles</p>
+            <p>Centro de Experiencias, Guarne</p>
+            <a class="link" href="https://www.google.com/maps?q=Centro+de+Experiencias+Entre+Arboles+Guarne" target="_blank" rel="noopener noreferrer">Como llegar</a>
           </article>
         </div>
       </section>
 
       <section class="gallery reveal" aria-labelledby="gallery-title">
         <h2 id="gallery-title">Retratos de nuestro amor</h2>
-        <div class="gallery-grid">
-          <figure class="photo"><span>Foto 1</span></figure>
-          <figure class="photo"><span>Foto 2</span></figure>
-          <figure class="photo"><span>Foto 3</span></figure>
-          <figure class="photo"><span>Foto 4</span></figure>
+        <p class="gallery-copy">Un minuto, un segundo, un instante que queda en la eternidad.</p>
+        <div class="gallery-carousel" data-carousel>
+          <div class="gallery-viewport">
+            <div class="gallery-track" id="gallery-track">
+              <figure class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80" alt="Pareja abrazada con luz de atardecer" loading="lazy" />
+              </figure>
+              <figure class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80" alt="Beso de la pareja en paisaje natural" loading="lazy" />
+              </figure>
+              <figure class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80" alt="Silueta romantica frente al mar" loading="lazy" />
+              </figure>
+              <figure class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1516589091380-5d8e87df6999?auto=format&fit=crop&w=1400&q=80" alt="Sesion de novios en exteriores" loading="lazy" />
+              </figure>
+              <figure class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1400&q=80" alt="Pareja sonriendo durante la sesion" loading="lazy" />
+              </figure>
+              <figure class="gallery-card">
+                <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=1400&q=80" alt="Momento intimo de la pareja" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+          <div class="gallery-dots" id="gallery-dots" aria-label="Navegacion de galeria"></div>
         </div>
       </section>
 
       <section class="details reveal" aria-labelledby="details-title">
-        <h2 id="details-title">Detalles</h2>
+        <h2 id="details-title">Ceremonia</h2>
+        <p class="details-intro">Hagamos juntos una celebracion epica. Aqui algunos detalles para tener en cuenta.</p>
         <div class="detail-grid">
           <article class="detail-card">
             <h3>Dress Code</h3>
-            <p>Formal elegante. Tonos tierra, verdes suaves y dorados bienvenidos.</p>
-          </article>
-          <article class="detail-card">
-            <h3>Musica</h3>
-            <p>Ayudanos con la playlist: una cancion que no puede faltar en la fiesta.</p>
-          </article>
-          <article class="detail-card">
-            <h3>Regalos</h3>
-            <p>Tu presencia es nuestro mejor regalo. Si deseas obsequiarnos algo, habra mesa de sobres.</p>
+            <p class="detail-icon" aria-hidden="true">⋈</p>
+            <p>Una orientacion para tu vestuario.</p>
           </article>
         </div>
       </section>
@@ -109,6 +114,29 @@
       <p>Con amor, Julian & Luisa</p>
       <small>#BodaJulianyLuisa</small>
     </footer>
+
+    <div class="gallery-lightbox" id="gallery-lightbox" hidden>
+      <div class="lightbox-topbar">
+        <p class="lightbox-counter" id="lightbox-counter">1 / 1</p>
+        <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar galeria">Cerrar</button>
+      </div>
+
+      <button class="lightbox-nav lightbox-prev" id="lightbox-prev-btn" type="button" aria-label="Foto anterior">&lt;</button>
+
+      <div class="lightbox-stage">
+        <figure class="lightbox-side">
+          <img id="lightbox-prev-image" alt="Foto anterior" />
+        </figure>
+        <figure class="lightbox-focus">
+          <img id="lightbox-current-image" alt="Foto ampliada" />
+        </figure>
+        <figure class="lightbox-side">
+          <img id="lightbox-next-image" alt="Foto siguiente" />
+        </figure>
+      </div>
+
+      <button class="lightbox-nav lightbox-next" id="lightbox-next-btn" type="button" aria-label="Foto siguiente">&gt;</button>
+    </div>
 
     <script src="./script.js"></script>
   </body>
