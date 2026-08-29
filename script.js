@@ -259,3 +259,34 @@ setupCarousel();
 
 updateCountdown();
 setInterval(updateCountdown, 1000);
+
+// --- NUEVO CÓDIGO PARA LEER LA URL Y CONECTAR GOOGLE FORMS ---
+document.addEventListener("DOMContentLoaded", () => {
+  const urlParams = new URLSearchParams(window.location.search);
+  const invitado = urlParams.get('invitado');
+
+  // RECUERDA CAMBIAR ESTOS DOS VALORES POR LOS DE TU FORMULARIO
+  const formBaseUrl = 'https://docs.google.com/forms/d/e/1FAIpQLSf3bJjxlICCcMkrd_yl5BSjdNcNh27byG_lQIFY4aU7w6EP2w/viewform';
+  const campoNombreId = 'entry.318153405';
+
+  const btnConfirmar = document.getElementById('rsvp-btn-final');
+  const nombreElemento = document.getElementById('nombre-invitado');
+  
+  if (invitado) {
+    if (nombreElemento) {
+      nombreElemento.textContent = `Invitación especial para: ${invitado}`;
+      nombreElemento.style.display = 'block';
+    }
+    
+    // Configura el enlace al formulario con la variable pre-llenada
+    if (btnConfirmar) {
+      const formLinkConDatos = `${formBaseUrl}?usp=pp_url&${campoNombreId}=${encodeURIComponent(invitado)}`;
+      btnConfirmar.href = formLinkConDatos;
+    }
+  } else {
+    // Si no hay nombre en la URL, envía al formulario limpio
+    if (btnConfirmar) {
+      btnConfirmar.href = formBaseUrl;
+    }
+  }
+});

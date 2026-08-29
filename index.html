@@ -22,13 +22,20 @@
     <header class="hero reveal">
       <h1>Julian <span>&</span> Luisa</h1>
       <p class="date">18 de octubre de 2026</p>
+      
+      <!-- NUEVO: Título variable para el nombre del invitado (se controla desde el JavaScript) -->
+      <h3 id="nombre-invitado" style="display: none; font-size: 1.6rem; font-weight: 500; margin-bottom: 1rem; color: #8d5b54; font-family: 'Cormorant Garamond', serif;"></h3>
+      
       <p class="quote">"Cada historia de amor es hermosa, pero la nuestra es nuestra favorita."</p>
-      <a class="btn" href="#rsvp">Confirmar asistencia</a>
+      
+      <!-- NUEVO: Agregado el ID 'hero-rsvp-btn' -->
+      <a class="btn" id="hero-rsvp-btn" href="#rsvp">Confirmar asistencia</a>
     </header>
 
     <main>
       <section class="countdown reveal" aria-labelledby="countdown-title">
-        <h2 id="countdown-title">Faltan</h2>
+        <!-- CAMBIADO: Título para suavizar la sección del contador -->
+        <h2 id="countdown-title" style="font-size: 1.8rem;">Ya casi llega nuestro gran día</h2>
         <div class="countdown-grid">
           <article class="count-item">
             <strong id="days">0</strong>
@@ -95,18 +102,32 @@
         <h2 id="details-title">Ceremonia</h2>
         <p class="details-intro">Hagamos juntos una celebracion epica. Aqui algunos detalles para tener en cuenta.</p>
         <div class="detail-grid">
+          
+          <!-- CAMBIADO: Ajuste completo a la tarjeta de Código de Vestimenta -->
           <article class="detail-card">
-            <h3>Dress Code</h3>
+            <h3>Código de Vestimenta</h3>
             <p class="detail-icon" aria-hidden="true">⋈</p>
-            <p>Una orientacion para tu vestuario.</p>
+            <p class="detail-lead"><strong>Formal / Traje de etiqueta</strong></p>
+            <div class="detail-note-grid">
+              <p class="detail-note-block">
+                <strong>Etiqueta</strong><br />
+                El código es <strong>formal / traje de etiqueta</strong> para vivir esta celebración con todo su estilo.
+              </p>
+              <p class="detail-note-block">
+                <strong>Colores reservados</strong><br />
+                Te pedimos reservar el <strong>blanco</strong> para la novia y el <strong>azul</strong> para el novio. ¡Gracias por acompañarnos!
+              </p>
+            </div>
           </article>
+
         </div>
       </section>
 
       <section id="rsvp" class="rsvp reveal" aria-labelledby="rsvp-title">
         <h2 id="rsvp-title">Confirmar asistencia</h2>
         <p>Nos encantaria compartir este dia contigo. Por favor confirma antes del 15 de septiembre de 2026.</p>
-        <a class="btn" href="#">Confirmar ahora</a>
+        <!-- NUEVO: Agregado el ID 'rsvp-btn-final' para poder cambiarlo mediante JS -->
+        <a class="btn" id="rsvp-btn-final" href="#" target="_blank" rel="noopener noreferrer">Confirmar ahora</a>
       </section>
     </main>
 
@@ -115,14 +136,13 @@
       <small>#BodaJulianyLuisa</small>
     </footer>
 
+    <!-- Lightbox de la galería (Se mantiene intacto) -->
     <div class="gallery-lightbox" id="gallery-lightbox" hidden>
       <div class="lightbox-topbar">
         <p class="lightbox-counter" id="lightbox-counter">1 / 1</p>
         <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Cerrar galeria">Cerrar</button>
       </div>
-
       <button class="lightbox-nav lightbox-prev" id="lightbox-prev-btn" type="button" aria-label="Foto anterior">&lt;</button>
-
       <div class="lightbox-stage">
         <figure class="lightbox-side">
           <img id="lightbox-prev-image" alt="Foto anterior" />
@@ -134,10 +154,10 @@
           <img id="lightbox-next-image" alt="Foto siguiente" />
         </figure>
       </div>
-
       <button class="lightbox-nav lightbox-next" id="lightbox-next-btn" type="button" aria-label="Foto siguiente">&gt;</button>
     </div>
 
+    <!-- Carga del JS -->
     <script src="./script.js"></script>
   </body>
 </html>
