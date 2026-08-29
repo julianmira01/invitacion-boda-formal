@@ -2,13 +2,19 @@
 
 Proyecto web estatico para una invitacion de boda de una sola pagina.
 
-## Estructura
+## Handoff rapido para otro agente
 
-- `index.html`: contenido principal de la invitacion (texto, secciones, links).
-- `style.css`: estilos visuales, paleta, tipografia y responsive.
-- `script.js`: animaciones, countdown e interacciones de galeria.
+1. Leer `INSTRUCCIONES-PROYECTO.md`.
+2. Validar estado real en `index.html`, `style.css` y `script.js` antes de editar.
+3. Mantener coherencia entre contenido visual, estilos y logica JS.
 
-## Como ejecutar
+## Estructura del proyecto
+
+- `index.html`: contenido principal (textos, secciones, enlaces).
+- `style.css`: paleta, tipografias, layout, responsive y decoracion.
+- `script.js`: countdown, reveal, carousel/galeria, lightbox y logica de RSVP dinamico.
+
+## Ejecucion local
 
 Opcion simple:
 
@@ -16,63 +22,76 @@ Opcion simple:
 
 Opcion recomendada (servidor local):
 
-1. En la carpeta del proyecto ejecutar:
-   - `python -m http.server 5500`
+1. En la carpeta del proyecto ejecutar `python -m http.server 5500`.
 2. Abrir `http://localhost:5500`.
 
-## Como editar contenido
+## Estado funcional actual (resumen)
 
-### Datos principales
+- Hero con `Julian & Luisa`, fecha `18 de octubre de 2026` y boton de confirmacion.
+- Seccion de ceremonia con una sola tarjeta (sin recepcion).
+- Galeria con carousel, puntos, autoplay y lightbox.
+- Seccion de detalles enfocada en codigo de vestimenta.
+- RSVP conectado a Google Forms con prellenado por query param `?invitado=`.
 
-Editar en `index.html`:
+## Guia de edicion por area
 
-- Nombres de la pareja: seccion `header.hero`.
-- Fecha principal: clase `.date`.
-- Frase: clase `.quote`.
+### Contenido principal (`index.html`)
 
-### Ceremonia
+- Hero:
+  - Nombres de pareja (`header.hero h1`)
+  - Fecha (`.date`)
+  - Frase (`.quote`)
+- Ceremonia (dentro de `.events .event-card`):
+  - Hora, lugar, direccion y `href` de `Como llegar`
+- Detalles (dentro de `.details`):
+  - Titulo, texto introductorio y tarjetas
+- RSVP (dentro de `#rsvp`):
+  - Fecha limite y texto del boton final
 
-Editar en `index.html` dentro de `.events .event-card`:
+### Estilos (`style.css`)
 
-- Hora
-- Nombre del lugar
-- Direccion / ciudad
-- Link de Google Maps (`href` de `Como llegar`)
+- Variables globales en `:root`.
+- Botones principales en `.btn`.
+- Tarjetas de ceremonia en `.event-card`.
+- Tarjetas de detalles en `.detail-card`.
+- Decoracion floral en `.details::before` y `.details::after`.
+- Breakpoints en `@media (max-width: 860px)` y `@media (max-width: 580px)`.
 
-### Seccion Fiesta / Detalles
+### Logica e interacciones (`script.js`)
 
-Editar en `index.html` dentro de `.details`:
+- Countdown: `updateCountdown()` y constante `weddingDate`.
+- Reveal animation: `IntersectionObserver` para `.reveal`.
+- Galeria: `setupCarousel()` + lightbox.
+- RSVP dinamico:
+  - Lee `invitado` desde query string.
+  - Personaliza `#nombre-invitado`.
+  - Construye enlace a Google Forms usando `formBaseUrl` y `campoNombreId`.
 
-- Titulo y texto introductorio
-- Tarjetas (`Musica`, `Dress Code`)
-- Texto de botones y enlaces
+## Reglas de continuidad
 
-### RSVP
+- No reintroducir recepcion salvo solicitud explicita.
+- Si cambias lugar/direccion/hora, actualizar tambien el enlace de Google Maps.
+- Mantener estilo romantico/editorial (paleta calida, tipografias actuales).
+- Probar siempre en desktop y movil.
 
-Editar en `index.html` dentro de `#rsvp`:
+## Pendiente importante
 
-- Fecha limite para confirmar
-- Link del boton `Confirmar ahora`
-
-## Como editar estilos
-
-Editar variables y bloques en `style.css`:
-
-- Colores globales: `:root`
-- Botones principales: `.btn`
-- Tarjetas de eventos: `.event-card`
-- Tarjetas de detalles: `.detail-card` y `.detail-btn`
-- Decoracion floral de detalles: `.details::before` y `.details::after`
+- Existe una inconsistencia de hora:
+  - `index.html` muestra `3:00 PM`.
+  - `script.js` usa `2026-10-18T16:00:00-05:00` para countdown.
+- Definir hora oficial y unificar ambas fuentes.
 
 ## Recursos externos
 
 - Fuentes: Google Fonts (`Cormorant Garamond`, `Manrope`).
-- Imagenes decorativas florales: URLs externas (fixdate.io).
+- Imagenes de galeria: Unsplash.
+- Decoracion floral: URLs externas (fixdate.io).
 
-Si deseas que todo funcione offline, descarga esos recursos y cambia las rutas a archivos locales.
+Si se requiere funcionamiento offline, descargar estos recursos y reemplazar rutas por archivos locales.
 
-## Recomendaciones
+## Checklist minimo antes de cerrar cambios
 
-- Probar en desktop y movil antes de publicar.
-- Verificar que todos los enlaces (`Como llegar`, `RSVP`, botones de detalles) apunten al destino final.
-- Mantener consistencia de mayusculas y formato de hora en todo el sitio.
+1. Verificar textos y ortografia.
+2. Probar enlaces clave (`Como llegar`, `Confirmar asistencia`, `Confirmar ahora`).
+3. Revisar que no se rompan countdown, carousel/lightbox y reveal.
+4. Validar visual en desktop y movil.
