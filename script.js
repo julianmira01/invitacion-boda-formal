@@ -91,6 +91,9 @@ function setupCarousel() {
 
   let current = 0;
   let lightboxIndex = 0;
+  let resizeTimeout;
+  let lastViewportWidth = window.innerWidth;
+  let autoPlayTimer = null;
 
   function pageCount() {
     const perView = getPerView();
@@ -133,6 +136,27 @@ function setupCarousel() {
     dots.forEach((dot, index) => {
       dot.classList.toggle("active", index === current);
     });
+  }
+
+  function stopAutoplay() {
+    if (autoPlayTimer) {
+      window.clearInterval(autoPlayTimer);
+      autoPlayTimer = null;
+    }
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+
+    if (slides.length <= getPerView() || window.matchMedia("(max-width: 580px)").matches) {
+      return;
+    }
+
+    autoPlayTimer = window.setInterval(() => {
+      const totalPages = pageCount();
+      current = (current + 1) % totalPages;
+      update();
+    }, 4200);
   }
 
   function renderLightbox() {
@@ -199,22 +223,22 @@ function setupCarousel() {
     slide.addEventListener("click", () => openLightbox(index));
   });
 
-  let resizeTimeout;
   window.addEventListener("resize", () => {
     window.clearTimeout(resizeTimeout);
     resizeTimeout = window.setTimeout(() => {
+      const widthChanged = Math.abs(window.innerWidth - lastViewportWidth) > 8;
+      if (!widthChanged) {
+        return;
+      }
+
+      lastViewportWidth = window.innerWidth;
       renderDots();
       update();
+      startAutoplay();
     }, 120);
   });
 
-  if (slides.length > getPerView()) {
-    window.setInterval(() => {
-      const totalPages = pageCount();
-      current = (current + 1) % totalPages;
-      update();
-    }, 4200);
-  }
+  startAutoplay();
 
   if (lightboxClose) {
     lightboxClose.addEventListener("click", closeLightbox);

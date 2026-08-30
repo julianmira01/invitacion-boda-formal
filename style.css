@@ -482,6 +482,8 @@ section h2 {
   gap: var(--gap);
   transition: transform 420ms ease;
   will-change: transform;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .gallery-card {
@@ -501,6 +503,7 @@ section h2 {
   object-fit: contain;
   object-position: center;
   background: rgba(241, 247, 238, 0.92);
+  backface-visibility: hidden;
 }
 
 .gallery-dots {
