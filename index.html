@@ -20,22 +20,76 @@
     <div class="page-bg" aria-hidden="true"></div>
 
     <header class="hero reveal">
+      <h2 id="events-title">¡NOS CASAMOS!</h2>
       <h1>Julian <span>&</span> Luisa</h1>
-      <p class="date">18 de octubre de 2026</p>
+      <p class="date"></p>
       
       <!-- NUEVO: Título variable para el nombre del invitado (se controla desde el JavaScript) -->
-      <h3 id="nombre-invitado" style="display: none; font-size: 1.6rem; font-weight: 500; margin-bottom: 1rem; color: #8d5b54; font-family: 'Cormorant Garamond', serif;"></h3>
+      <h3 id="nombre-invitado"></h3>
       
-      <p class="quote">"Cada historia de amor es hermosa, pero la nuestra es nuestra favorita."</p>
-      
-      <!-- NUEVO: Agregado el ID 'hero-rsvp-btn' -->
-      <a class="btn" id="hero-rsvp-btn" href="#rsvp">Confirmar asistencia</a>
+      <p class="quote">"Despues de tantos caminos recorridos, hemos decidio empezar el más bonito de todos: el nuestro. Y queremos que hagas parte de este día tan especial para nosotros."</p>
+    
     </header>
 
     <main>
+      <section class="events reveal" aria-labelledby="events-title">
+        <h2 id="events-title">Nuestra boda</h2>
+        <div class="event-grid">
+          <article class="event-card">
+            <h3>Domingo 18 de octubre de 2026 - 3:00 PM</h3>
+            <p>Entre Arboles</p>
+            <p>Centro de Experiencias, Guarne - Un lugar campestre, donde comienza nuestra mejor aventura.</p>
+            <a class="link" href="https://www.google.com/maps?q=Centro+de+Experiencias+Entre+Arboles+Guarne" target="_blank" rel="noopener noreferrer">Como llegar</a>
+          </article>
+        </div>
+      </section>
+
+      <section class="gallery reveal" aria-labelledby="gallery-title">
+        
+        <div class="gallery-carousel" data-carousel>
+          <div class="gallery-viewport">
+            <div class="gallery-track" id="gallery-track">
+              <figure class="gallery-card">
+                <img src="galeria/20250527_174715.jpg" alt="Recuerdo de Julian y Luisa" loading="lazy" />
+              </figure>
+              <figure class="gallery-card">
+                <img src="galeria/IMG_20191207_182527.jpg" alt="Recuerdo de Julian y Luisa" loading="lazy" />
+              </figure>
+              <figure class="gallery-card">
+                <img src="galeria/20250727_120117.jpg" alt="Un recuerdo inolvidable" loading="lazy" />
+              </figure>
+              <figure class="gallery-card">
+                <img src="galeria/20251213_210850.jpg" alt="Compartiendo un gran momento" loading="lazy" />
+              </figure>
+              <figure class="gallery-card">
+                <img src="galeria/WhatsApp%20Image%202026-08-30%20at%2018.16.18.jpeg" alt="Foto espontanea de Julian y Luisa" loading="lazy" />
+              </figure>
+              <figure class="gallery-card">
+                <img src="galeria/WhatsApp%20Image%202026-08-30%20at%2018.16.18%20(1).jpeg" alt="Otro recuerdo especial juntos" loading="lazy" />
+              </figure>
+            </div>
+          </div>
+          <div class="gallery-dots" id="gallery-dots" aria-label="Navegacion de galeria"></div>
+        </div>
+      </section>
+
+      <section class="events reveal dress-section" aria-labelledby="dress-title">
+        <div class="event-grid">
+          <article class="event-card">
+            <div class="dress-copy">
+              <p class="dress-kicker">No hay código de vestuario</p>
+              <p class="dress-note">Solo el blanco está reservado para la novia y el azul está reservado para el novio.</p>
+            </div>
+            <figure class="dress-photo">
+              <!-- Enlace de imagen verificado -->
+              <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80" alt="Pareja con vestuario casual formal para boda" loading="lazy" />
+            </figure>
+          </article>
+        </div>
+      </section>
+
       <section class="countdown reveal" aria-labelledby="countdown-title">
-        <!-- CAMBIADO: Título para suavizar la sección del contador -->
-        <h2 id="countdown-title" style="font-size: 1.8rem;">Ya casi llega nuestro gran día</h2>
+        <h2 id="countdown-title" style="font-size: 1.8rem;">Falta cada vez menos para nuestro gran día</h2>
         <div class="countdown-grid">
           <article class="count-item">
             <strong id="days">0</strong>
@@ -56,76 +110,9 @@
         </div>
       </section>
 
-      <section class="events reveal" aria-labelledby="events-title">
-        <h2 id="events-title">Nuestra boda</h2>
-        <div class="event-grid">
-          <article class="event-card">
-            <h3>Domingo 18 de octubre - 3:00 PM</h3>
-            <p>Entre Arboles</p>
-            <p>Centro de Experiencias, Guarne</p>
-            <a class="link" href="https://www.google.com/maps?q=Centro+de+Experiencias+Entre+Arboles+Guarne" target="_blank" rel="noopener noreferrer">Como llegar</a>
-          </article>
-        </div>
-      </section>
-
-      <section class="gallery reveal" aria-labelledby="gallery-title">
-        <h2 id="gallery-title">Retratos de nuestro amor</h2>
-        <p class="gallery-copy">Un minuto, un segundo, un instante que queda en la eternidad.</p>
-        <div class="gallery-carousel" data-carousel>
-          <div class="gallery-viewport">
-            <div class="gallery-track" id="gallery-track">
-              <figure class="gallery-card">
-                <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1400&q=80" alt="Pareja abrazada con luz de atardecer" loading="lazy" />
-              </figure>
-              <figure class="gallery-card">
-                <img src="https://images.unsplash.com/photo-1522673607200-164d1b6ce486?auto=format&fit=crop&w=1400&q=80" alt="Beso de la pareja en paisaje natural" loading="lazy" />
-              </figure>
-              <figure class="gallery-card">
-                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80" alt="Silueta romantica frente al mar" loading="lazy" />
-              </figure>
-              <figure class="gallery-card">
-                <img src="https://images.unsplash.com/photo-1516589091380-5d8e87df6999?auto=format&fit=crop&w=1400&q=80" alt="Sesion de novios en exteriores" loading="lazy" />
-              </figure>
-              <figure class="gallery-card">
-                <img src="https://images.unsplash.com/photo-1523438885200-e635ba2c371e?auto=format&fit=crop&w=1400&q=80" alt="Pareja sonriendo durante la sesion" loading="lazy" />
-              </figure>
-              <figure class="gallery-card">
-                <img src="https://images.unsplash.com/photo-1474552226712-ac0f0961a954?auto=format&fit=crop&w=1400&q=80" alt="Momento intimo de la pareja" loading="lazy" />
-              </figure>
-            </div>
-          </div>
-          <div class="gallery-dots" id="gallery-dots" aria-label="Navegacion de galeria"></div>
-        </div>
-      </section>
-
-      <section class="details reveal" aria-labelledby="details-title">
-        <h2 id="details-title">Ceremonia</h2>
-        <p class="details-intro">Hagamos juntos una celebracion epica. Aqui algunos detalles para tener en cuenta.</p>
-        <div class="detail-grid">
-          
-          <!-- CAMBIADO: Ajuste completo a la tarjeta de Código de Vestimenta -->
-          <article class="detail-card">
-            <h3>Código de Vestimenta</h3>
-            <p class="detail-icon" aria-hidden="true">⋈</p>
-            <p class="detail-lead"><strong>Formal / Traje de etiqueta</strong></p>
-            <div class="detail-note-grid">
-              <p class="detail-note-block">
-                <strong>Etiqueta</strong><br />
-                El código es <strong>formal / traje de etiqueta</strong> para vivir esta celebración con todo su estilo.
-              </p>
-              <p class="detail-note-block">
-                <strong>Colores reservados</strong><br />
-                Te pedimos reservar el <strong>blanco</strong> para la novia y el <strong>azul</strong> para el novio. ¡Gracias por acompañarnos!
-              </p>
-            </div>
-          </article>
-
-        </div>
-      </section>
-
       <section id="rsvp" class="rsvp reveal" aria-labelledby="rsvp-title">
         <h2 id="rsvp-title">Confirmar asistencia</h2>
-        <p>Nos encantaria compartir este dia contigo. Por favor confirma antes del 15 de septiembre de 2026.</p>
+        <p>Nos encantaria compartir este día contigo. Por favor confirma antes del 15 de septiembre de 2026.</p>
         <!-- NUEVO: Agregado el ID 'rsvp-btn-final' para poder cambiarlo mediante JS -->
         <a class="btn" id="rsvp-btn-final" href="#" target="_blank" rel="noopener noreferrer">Confirmar ahora</a>
       </section>
@@ -133,7 +120,6 @@
 
     <footer class="reveal">
       <p>Con amor, Julian & Luisa</p>
-      <small>#BodaJulianyLuisa</small>
     </footer>
 
     <!-- Lightbox de la galería (Se mantiene intacto) -->
