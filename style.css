@@ -659,7 +659,7 @@ footer small {
 .music-toggle {
   position: fixed;
   right: 1rem;
-  bottom: 1rem;
+  top: 1rem;
   z-index: 120;
   border: 1px solid rgba(122, 150, 110, 0.46);
   border-radius: 999px;
@@ -809,7 +809,7 @@ footer small {
 
   .music-toggle {
     right: 0.8rem;
-    bottom: 0.8rem;
+    top: 0.8rem;
     font-size: 0.72rem;
     padding: 0.5rem 0.85rem;
   }
