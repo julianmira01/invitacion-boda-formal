@@ -486,6 +486,10 @@ section h2 {
   backface-visibility: hidden;
 }
 
+.gallery-track.is-resizing {
+  transition: none;
+}
+
 .gallery-card {
   margin: 0;
   flex: 0 0 calc((100% - (var(--gap) * (var(--per-view) - 1))) / var(--per-view));
@@ -494,6 +498,8 @@ section h2 {
   box-shadow: 0 8px 16px rgba(35, 56, 40, 0.12);
   padding: 0.52rem;
   cursor: pointer;
+  transform: translateZ(0);
+  backface-visibility: hidden;
 }
 
 .gallery-card img {
