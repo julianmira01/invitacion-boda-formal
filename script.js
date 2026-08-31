@@ -35,6 +35,11 @@ function updateCountdown() {
 const revealItems = document.querySelectorAll(".reveal");
 const galleryTrack = document.getElementById("gallery-track");
 const galleryDots = document.getElementById("gallery-dots");
+const galleryViewport = document.querySelector(".gallery-viewport");
+const gallerySwipeLeft = document.getElementById("gallery-swipe-left");
+const gallerySwipeRight = document.getElementById("gallery-swipe-right");
+const bgMusic = document.getElementById("bg-music");
+const musicToggle = document.getElementById("music-toggle");
 const lightbox = document.getElementById("gallery-lightbox");
 const lightboxCounter = document.getElementById("lightbox-counter");
 const lightboxClose = document.getElementById("lightbox-close");
@@ -96,6 +101,9 @@ function setupCarousel() {
   let resizeTimeout;
   let lastViewportWidth = window.innerWidth;
   let autoPlayTimer = null;
+  let isSwipingGallery = false;
+  let touchStartX = 0;
+  let touchStartY = 0;
 
   function pageCount() {
     const perView = getPerView();
@@ -236,7 +244,14 @@ function setupCarousel() {
   update();
 
   slides.forEach((slide, index) => {
-    slide.addEventListener("click", () => openLightbox(index));
+    slide.addEventListener("click", (event) => {
+      if (isMobile && isSwipingGallery) {
+        event.preventDefault();
+        return;
+      }
+
+      openLightbox(index);
+    });
   });
 
   if (!isMobile) {
@@ -271,6 +286,72 @@ function setupCarousel() {
 
       startAutoplay();
     });
+  }
+
+  if (isMobile && galleryViewport) {
+    const scrollByOneCard = (direction) => {
+      const firstCard = slides[0];
+      if (!firstCard) {
+        return;
+      }
+
+      const step = firstCard.offsetWidth + 10;
+      galleryViewport.scrollBy({ left: step * direction, behavior: "smooth" });
+    };
+
+    galleryViewport.addEventListener(
+      "touchstart",
+      (event) => {
+        const touch = event.touches[0];
+        if (!touch) {
+          return;
+        }
+
+        touchStartX = touch.clientX;
+        touchStartY = touch.clientY;
+        isSwipingGallery = false;
+      },
+      { passive: true }
+    );
+
+    galleryViewport.addEventListener(
+      "touchmove",
+      (event) => {
+        const touch = event.touches[0];
+        if (!touch) {
+          return;
+        }
+
+        const deltaX = Math.abs(touch.clientX - touchStartX);
+        const deltaY = Math.abs(touch.clientY - touchStartY);
+        if (deltaX > 8 && deltaX > deltaY) {
+          isSwipingGallery = true;
+        }
+      },
+      { passive: true }
+    );
+
+    galleryViewport.addEventListener(
+      "touchend",
+      () => {
+        window.setTimeout(() => {
+          isSwipingGallery = false;
+        }, 120);
+      },
+      { passive: true }
+    );
+
+    if (gallerySwipeLeft) {
+      gallerySwipeLeft.addEventListener("click", () => {
+        scrollByOneCard(-1);
+      });
+    }
+
+    if (gallerySwipeRight) {
+      gallerySwipeRight.addEventListener("click", () => {
+        scrollByOneCard(1);
+      });
+    }
   }
 
   if (lightboxClose) {
@@ -313,6 +394,39 @@ function setupCarousel() {
 }
 
 setupCarousel();
+
+function setupBackgroundMusic() {
+  if (!bgMusic || !musicToggle) {
+    return;
+  }
+
+  bgMusic.volume = 0.22;
+
+  const setButtonState = (isPlaying) => {
+    musicToggle.classList.toggle("is-playing", isPlaying);
+    musicToggle.setAttribute("aria-pressed", isPlaying ? "true" : "false");
+    musicToggle.textContent = isPlaying ? "Musica: On" : "Musica: Off";
+  };
+
+  setButtonState(false);
+
+  musicToggle.addEventListener("click", async () => {
+    if (!bgMusic.paused) {
+      bgMusic.pause();
+      setButtonState(false);
+      return;
+    }
+
+    try {
+      await bgMusic.play();
+      setButtonState(true);
+    } catch {
+      setButtonState(false);
+    }
+  });
+}
+
+setupBackgroundMusic();
 
 updateCountdown();
 setInterval(updateCountdown, 1000);

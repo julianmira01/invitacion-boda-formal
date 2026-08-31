@@ -45,7 +45,6 @@
       </section>
 
       <section class="gallery reveal" aria-labelledby="gallery-title">
-        
         <div class="gallery-carousel" data-carousel>
           <div class="gallery-viewport">
             <div class="gallery-track" id="gallery-track">
@@ -68,6 +67,10 @@
                 <img src="galeria/WhatsApp%20Image%202026-08-30%20at%2018.16.18%20(1).jpeg" alt="Otro recuerdo especial juntos" loading="lazy" />
               </figure>
             </div>
+          </div>
+          <div class="gallery-swipe-hint" id="gallery-swipe-hint" role="group" aria-label="Navegacion rapida de galeria">
+            <button class="gallery-swipe-arrow" id="gallery-swipe-left" type="button" aria-label="Foto anterior">&lsaquo;</button>
+            <button class="gallery-swipe-arrow" id="gallery-swipe-right" type="button" aria-label="Foto siguiente">&rsaquo;</button>
           </div>
           <div class="gallery-dots" id="gallery-dots" aria-label="Navegacion de galeria"></div>
         </div>
@@ -121,6 +124,13 @@
     <footer class="reveal">
       <p>Con amor, Julián & Luisa</p>
     </footer>
+
+    <audio id="bg-music" preload="none" loop>
+      <source src="audio/everything-michael-buble.mp3" type="audio/mpeg" />
+    </audio>
+    <button class="music-toggle" id="music-toggle" type="button" aria-pressed="false">
+      Musica: Off
+    </button>
 
     <!-- Lightbox de la galería (Se mantiene intacto) -->
     <div class="gallery-lightbox" id="gallery-lightbox" hidden>

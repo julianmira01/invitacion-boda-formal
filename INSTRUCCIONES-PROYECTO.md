@@ -54,6 +54,19 @@ Documento de handoff para continuar el proyecto sin perder contexto.
 - `script.js`:
   - Desktop: carrusel con dots + autoplay + lightbox.
   - Mobile (`<=860px`): sin autoplay y sin dots; se usa desplazamiento horizontal nativo (scroll-snap).
+  - Mobile (`<=860px`): se muestran flechas sutiles para comunicar que la galeria es desplazable.
+  - Las flechas del indicador en mobile son interactivas y desplazan la galeria una tarjeta por toque.
+- `style.css` (miniaturas de galeria):
+  - vista previa con `object-fit: cover` y relacion `4/5` para ocupar mejor el espacio (las fotos se ven mas grandes antes del click).
+  - en lightbox se conserva la visualizacion completa de la imagen (`object-fit: contain`).
+
+### Musica de fondo
+
+- Se agrego soporte de musica con controles manuales:
+  - `index.html`: `<audio id="bg-music">` apuntando a `audio/everything-michael-buble.mp3`.
+  - `script.js`: `setupBackgroundMusic()` con boton `#music-toggle` (On/Off).
+  - `style.css`: boton flotante discreto `.music-toggle`.
+- Nota tecnica: por politicas del navegador, la musica no inicia sola con sonido; requiere toque/click del usuario.
 
 ### Vestuario
 
@@ -86,11 +99,14 @@ Documento de handoff para continuar el proyecto sin perder contexto.
     - `.page-bg` oculto.
     - `section` sin `backdrop-filter`.
     - galeria en desplazamiento nativo horizontal.
+    - indicador de deslizamiento visible en galeria (`#gallery-swipe-hint`).
     - `.gallery` y `.dress-section` sin animacion reveal.
   - En `script.js` mobile:
     - no se renderizan dots.
     - no se aplica transform del track.
     - autoplay solo para desktop.
+    - botones `#gallery-swipe-left` y `#gallery-swipe-right` hacen scroll horizontal suave.
+    - se distingue gesto de swipe vs toque: al deslizar no se abre lightbox accidentalmente.
 
 ## Reglas de edicion (mantener)
 
