@@ -74,12 +74,8 @@ function setupCarousel() {
     return;
   }
 
-  if (window.matchMedia("(max-width: 860px) and (prefers-color-scheme: light)").matches) {
-    galleryDots.innerHTML = "";
-    return;
-  }
-
   const slides = Array.from(galleryTrack.children);
+  const isMobile = window.matchMedia("(max-width: 860px)").matches;
   const isTouchLike = window.matchMedia("(hover: none), (pointer: coarse)").matches;
   const slideImages = slides
     .map((slide) => {
@@ -107,6 +103,11 @@ function setupCarousel() {
   }
 
   function renderDots() {
+    if (isMobile) {
+      galleryDots.innerHTML = "";
+      return;
+    }
+
     galleryDots.innerHTML = "";
     const totalPages = pageCount();
 
@@ -130,6 +131,11 @@ function setupCarousel() {
   }
 
   function update() {
+    if (isMobile) {
+      galleryTrack.style.transform = "";
+      return;
+    }
+
     const perView = getPerView();
     const totalPages = pageCount();
     current = Math.min(current, totalPages - 1);
@@ -233,37 +239,39 @@ function setupCarousel() {
     slide.addEventListener("click", () => openLightbox(index));
   });
 
-  window.addEventListener("resize", () => {
-    galleryTrack.classList.add("is-resizing");
-    window.clearTimeout(resizeTimeout);
-    resizeTimeout = window.setTimeout(() => {
-      const widthChanged = Math.abs(window.innerWidth - lastViewportWidth) > 8;
-      if (!widthChanged) {
-        galleryTrack.classList.remove("is-resizing");
+  if (!isMobile) {
+    window.addEventListener("resize", () => {
+      galleryTrack.classList.add("is-resizing");
+      window.clearTimeout(resizeTimeout);
+      resizeTimeout = window.setTimeout(() => {
+        const widthChanged = Math.abs(window.innerWidth - lastViewportWidth) > 8;
+        if (!widthChanged) {
+          galleryTrack.classList.remove("is-resizing");
+          return;
+        }
+
+        lastViewportWidth = window.innerWidth;
+        renderDots();
+        update();
+        startAutoplay();
+
+        window.setTimeout(() => {
+          galleryTrack.classList.remove("is-resizing");
+        }, 120);
+      }, 120);
+    });
+
+    startAutoplay();
+
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) {
+        stopAutoplay();
         return;
       }
 
-      lastViewportWidth = window.innerWidth;
-      renderDots();
-      update();
       startAutoplay();
-
-      window.setTimeout(() => {
-        galleryTrack.classList.remove("is-resizing");
-      }, 120);
-    }, 120);
-  });
-
-  startAutoplay();
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.hidden) {
-      stopAutoplay();
-      return;
-    }
-
-    startAutoplay();
-  });
+    });
+  }
 
   if (lightboxClose) {
     lightboxClose.addEventListener("click", closeLightbox);
