@@ -74,6 +74,11 @@ function setupCarousel() {
     return;
   }
 
+  if (window.matchMedia("(max-width: 860px) and (prefers-color-scheme: light)").matches) {
+    galleryDots.innerHTML = "";
+    return;
+  }
+
   const slides = Array.from(galleryTrack.children);
   const isTouchLike = window.matchMedia("(hover: none), (pointer: coarse)").matches;
   const slideImages = slides

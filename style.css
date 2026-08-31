@@ -796,7 +796,25 @@ footer small {
   .gallery.reveal.show,
   .dress-section.reveal,
   .dress-section.reveal.show {
+    opacity: 1;
     transform: none;
-    transition: opacity 320ms ease;
+    transition: none;
+  }
+
+  .gallery-track {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .gallery-viewport {
+    overflow: visible;
+  }
+
+  .gallery-card {
+    flex: none;
   }
 }
