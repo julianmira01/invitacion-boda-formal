@@ -669,6 +669,18 @@ footer small {
 }
 
 @media (max-width: 860px) {
+  section {
+    backdrop-filter: none;
+    background: rgba(248, 252, 247, 0.96);
+  }
+
+  .reveal,
+  .reveal.show {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+
   .countdown-grid {
     grid-template-columns: repeat(2, minmax(120px, 1fr));
   }
@@ -681,6 +693,33 @@ footer small {
 
   .gallery-carousel {
     --per-view: 2;
+  }
+
+  .gallery-viewport {
+    overflow: visible;
+  }
+
+  .gallery-track {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto;
+  }
+
+  .gallery-card {
+    flex: none;
+  }
+
+  .gallery-dots {
+    display: none;
+  }
+
+  .gallery-card img,
+  .dress-photo img {
+    -webkit-transform: translateZ(0);
+    transform: translateZ(0);
   }
 
   section {

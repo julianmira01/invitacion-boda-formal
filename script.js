@@ -74,6 +74,90 @@ function setupCarousel() {
     return;
   }
 
+  if (window.matchMedia("(max-width: 860px)").matches) {
+    galleryDots.innerHTML = "";
+    const mobileSlides = Array.from(galleryTrack.children);
+
+    mobileSlides.forEach((slide, index) => {
+      slide.addEventListener("click", () => {
+        if (!lightbox) {
+          return;
+        }
+
+        const mobileImages = mobileSlides
+          .map((item) => {
+            const image = item.querySelector("img");
+            if (!image) {
+              return null;
+            }
+
+            return {
+              src: image.src,
+              alt: image.alt || "Foto de galeria",
+            };
+          })
+          .filter(Boolean);
+
+        if (mobileImages.length === 0) {
+          return;
+        }
+
+        let lightboxIndex = index;
+
+        const renderMobileLightbox = () => {
+          if (!lightboxCurrentImage || !lightboxPrevImage || !lightboxNextImage || !lightboxCounter) {
+            return;
+          }
+
+          const total = mobileImages.length;
+          const prevIndex = (lightboxIndex - 1 + total) % total;
+          const nextIndex = (lightboxIndex + 1) % total;
+          const currentItem = mobileImages[lightboxIndex];
+          const prevItem = mobileImages[prevIndex];
+          const nextItem = mobileImages[nextIndex];
+
+          if (!currentItem || !prevItem || !nextItem) {
+            return;
+          }
+
+          lightboxCurrentImage.src = currentItem.src;
+          lightboxCurrentImage.alt = currentItem.alt;
+          lightboxPrevImage.src = prevItem.src;
+          lightboxPrevImage.alt = prevItem.alt;
+          lightboxNextImage.src = nextItem.src;
+          lightboxNextImage.alt = nextItem.alt;
+          lightboxCounter.textContent = `${lightboxIndex + 1} / ${total}`;
+        };
+
+        const step = (direction) => {
+          lightboxIndex = (lightboxIndex + direction + mobileImages.length) % mobileImages.length;
+          renderMobileLightbox();
+        };
+
+        renderMobileLightbox();
+        lightbox.hidden = false;
+        document.body.style.overflow = "hidden";
+
+        if (lightboxPrevButton) {
+          lightboxPrevButton.onclick = () => step(-1);
+        }
+
+        if (lightboxNextButton) {
+          lightboxNextButton.onclick = () => step(1);
+        }
+
+        if (lightboxClose) {
+          lightboxClose.onclick = () => {
+            lightbox.hidden = true;
+            document.body.style.overflow = "";
+          };
+        }
+      });
+    });
+
+    return;
+  }
+
   const slides = Array.from(galleryTrack.children);
   const isTouchLike = window.matchMedia("(hover: none), (pointer: coarse)").matches;
   const slideImages = slides
