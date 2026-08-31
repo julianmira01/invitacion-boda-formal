@@ -776,6 +776,22 @@ footer small {
     background: rgba(248, 252, 247, 0.96);
   }
 
+  .gallery {
+    box-shadow: none;
+  }
+
+  .dress-section {
+    box-shadow: none;
+  }
+
+  .gallery-card {
+    box-shadow: 0 2px 6px rgba(35, 56, 40, 0.08);
+  }
+
+  .dress-photo {
+    box-shadow: 0 2px 6px rgba(35, 56, 40, 0.08);
+  }
+
   .gallery.reveal,
   .gallery.reveal.show,
   .dress-section.reveal,
