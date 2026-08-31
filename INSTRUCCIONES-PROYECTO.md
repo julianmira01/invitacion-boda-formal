@@ -1,12 +1,12 @@
 # Instrucciones del Proyecto
 
-Documento de handoff para que cualquier agente pueda continuar el proyecto sin perder contexto.
+Documento de handoff para continuar el proyecto sin perder contexto.
 
 ## Inicio rapido (obligatorio)
 
 1. Leer este archivo completo.
 2. Leer `README.md`.
-3. Tomar como fuente de verdad el estado actual del codigo en:
+3. Tomar como fuente de verdad el estado actual en:
    - `index.html`
    - `style.css`
    - `script.js`
@@ -15,52 +15,60 @@ Documento de handoff para que cualquier agente pueda continuar el proyecto sin p
 
 - Proyecto: invitacion web de boda (single page).
 - Stack: HTML/CSS/JS vanilla.
-- Objetivo visual: estilo romantico/editorial, no look generico.
 - Tipografias activas:
   - `Cormorant Garamond` (titulos y acentos)
   - `Manrope` (texto base)
+- Direccion visual actual: paleta verde sobria inspirada en "Entre Arboles".
 
 ## Estado actual confirmado (codigo real)
 
 ### Hero
 
-- Nombres: `Julian & Luisa`.
-- Fecha: `18 de octubre de 2026`.
+- Nombres: `Julián & Luisa`.
+- Fecha visible en hero: se llena por JS en `.date`.
 - Boton principal: `Confirmar asistencia` (ancla a `#rsvp`).
-- Hay un bloque dinamico para invitado con id `nombre-invitado` (se muestra via query param).
+- Hay un bloque dinamico para invitado con id `nombre-invitado`.
+- El texto de invitado se muestra via query param `?invitado=`.
 
-### Countdown
-
-- Seccion activa con dias/horas/minutos/segundos.
-- Fecha objetivo definida en `script.js` con:
-  - `const weddingDate = new Date("2026-10-18T16:00:00-05:00")`
-
-### Ceremonia (sin recepcion)
+### Ceremonia
 
 - Solo hay 1 tarjeta en `Nuestra boda`.
 - Texto actual:
-  - `Domingo 18 de octubre - 3:00 PM`
-  - `Entre Arboles`
-  - `Centro de Experiencias, Guarne`
+  - `Domingo 18 de octubre de 2026 - 3:00 PM`
+  - `Entre Árboles`
+  - `Centro de Experiencias, Guarne - un lugar campestre, donde comienza nuestra mejor aventura.`
 - Link actual de Google Maps:
   - `https://www.google.com/maps?q=Centro+de+Experiencias+Entre+Arboles+Guarne`
 
 ### Galeria
 
-- Carousel activo con lightbox, dots, autoplay y navegacion por teclado.
-- Imagenes externas (Unsplash).
+- Seccion sin titulo visible (solo carrusel).
+- Usa imagenes locales de la carpeta `galeria/` (no Unsplash).
+- Archivos actualmente referenciados en `index.html`:
+  - `galeria/20250527_174715.jpg`
+  - `galeria/IMG_20191207_182527.jpg`
+  - `galeria/20250727_120117.jpg`
+  - `galeria/20251213_210850.jpg`
+  - `galeria/WhatsApp Image 2026-08-30 at 18.16.18.jpeg`
+  - `galeria/WhatsApp Image 2026-08-30 at 18.16.18 (1).jpeg`
+- `script.js`:
+  - Desktop: carrusel con dots + autoplay + lightbox.
+  - Mobile (`<=860px`): sin autoplay y sin dots; se usa desplazamiento horizontal nativo (scroll-snap).
 
-### Seccion de detalles
+### Vestuario
 
-- Titulo actual: `Ceremonia`.
-- Subtitulo actual: `Hagamos juntos una celebracion epica...`.
-- Actualmente solo hay 1 tarjeta:
-  - `Codigo de Vestimenta`
-  - Regla: formal / traje de etiqueta
-  - Colores reservados: blanco (novia) y azul (novio)
-- Decoracion floral activa via:
-  - `.details::before`
-  - `.details::after`
+- Titulo interno: `No hay código de vestuario`.
+- Regla actual: solo colores reservados.
+  - Blanco reservado para la novia.
+  - Azul reservado para el novio.
+- Imagen de vestuario actual (externa):
+  - `https://images.unsplash.com/photo-1519741497674-611481863552?...`
+
+### Countdown
+
+- Seccion activa con dias/horas/minutos/segundos.
+- Fecha objetivo en `script.js`:
+  - `const weddingDate = new Date("2026-10-18T16:00:00-05:00")`
 
 ### RSVP
 
@@ -71,36 +79,57 @@ Documento de handoff para que cualquier agente pueda continuar el proyecto sin p
   - `campoNombreId`
 - Si la URL trae `?invitado=Nombre`, se muestra texto personalizado y se prellena el form.
 
+## Ajustes tecnicos recientes (importante)
+
+- Se aplicaron mitigaciones de parpadeo en moviles:
+  - En `@media (max-width: 860px)`:
+    - `.page-bg` oculto.
+    - `section` sin `backdrop-filter`.
+    - galeria en desplazamiento nativo horizontal.
+    - `.gallery` y `.dress-section` sin animacion reveal.
+  - En `script.js` mobile:
+    - no se renderizan dots.
+    - no se aplica transform del track.
+    - autoplay solo para desktop.
+
 ## Reglas de edicion (mantener)
 
 - No reintroducir recepcion salvo solicitud explicita.
-- Mantener la ceremonia centrada y como bloque principal del evento.
+- Mantener la ceremonia centrada como bloque principal del evento.
 - Si cambia lugar/direccion/hora:
   - actualizar `index.html`
   - actualizar enlace de Google Maps
-  - validar coherencia con el countdown en `script.js`
-- Mantener paleta calida (champagne, dorados, rosewood) y estilo editorial romantico.
+  - validar coherencia con `weddingDate` en `script.js`
+- Mantener la paleta verde sobria actual (no volver a paleta rosada/dorada anterior).
 - Cuidar responsive en desktop y mobile.
+
+## Pendientes detectados
+
+1. **Inconsistencia de hora**
+   - `index.html` muestra `3:00 PM`.
+   - `script.js` countdown usa `16:00` (4:00 PM).
+   - Definir una sola hora oficial y unificar.
+
+2. **Parpadeo residual en algunos moviles**
+   - Mejoro, pero puede persistir segun navegador/dispositivo.
+   - Siguiente opcion recomendada: version mobile con imagenes optimizadas (copias mas livianas por ancho).
+
+3. **Sincronia de archivos en galeria**
+   - En carpeta `galeria/` existen fotos no referenciadas actualmente (`IMG_20210528_162150.jpg`, `IMG_20191207_182049.jpg`).
+   - Si se desea, sincronizar 1:1 HTML con contenido real de carpeta.
 
 ## Checklist antes de cerrar cambios
 
 1. Verificar ortografia y consistencia de textos.
 2. Probar `index.html` en desktop y movil.
 3. Revisar enlaces clave:
-   - Como llegar
-   - Confirmar asistencia (hero)
-   - Confirmar ahora (RSVP)
+   - `Cómo llegar`
+   - `Confirmar asistencia` (hero)
+   - `Confirmar ahora` (RSVP)
 4. Confirmar que no se rompio:
    - countdown
-   - carousel/lightbox
-   - reveal animations
-
-## Pendientes detectados
-
-- Revisar si la hora oficial es `3:00 PM` o `4:00 PM`:
-  - En `index.html` se muestra `3:00 PM`.
-  - En `script.js` el countdown usa `16:00`.
-  - Definir una sola hora y unificar.
+   - carrusel/lightbox
+   - logica de invitado por query param
 
 ## Prompt recomendado para nuevas sesiones
 

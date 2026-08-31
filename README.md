@@ -10,9 +10,10 @@ Proyecto web estatico para una invitacion de boda de una sola pagina.
 
 ## Estructura del proyecto
 
-- `index.html`: contenido principal (textos, secciones, enlaces).
-- `style.css`: paleta, tipografias, layout, responsive y decoracion.
-- `script.js`: countdown, reveal, carousel/galeria, lightbox y logica de RSVP dinamico.
+- `index.html`: contenido principal (textos, secciones, enlaces, galeria).
+- `style.css`: paleta verde, layout, responsive y ajustes de rendimiento mobile.
+- `script.js`: countdown, reveal, carrusel desktop, lightbox y logica RSVP dinamico.
+- `galeria/`: fotos locales usadas por la seccion de galeria.
 
 ## Ejecucion local
 
@@ -27,11 +28,24 @@ Opcion recomendada (servidor local):
 
 ## Estado funcional actual (resumen)
 
-- Hero con `Julian & Luisa`, fecha `18 de octubre de 2026` y boton de confirmacion.
-- Seccion de ceremonia con una sola tarjeta (sin recepcion).
-- Galeria con carousel, puntos, autoplay y lightbox.
-- Seccion de detalles enfocada en codigo de vestimenta.
+- Hero con `Julián & Luisa` y texto principal actualizado.
+- Ceremonia con una sola tarjeta (sin recepcion).
+- Galeria con imagenes locales (`galeria/`) y lightbox.
+  - Desktop: carrusel con dots y autoplay.
+  - Mobile: desplazamiento horizontal nativo sin autoplay.
+- Seccion de vestuario con mensaje "No hay código de vestuario" y colores reservados.
 - RSVP conectado a Google Forms con prellenado por query param `?invitado=`.
+
+## Comportamiento responsive clave
+
+- Breakpoints activos:
+  - `@media (max-width: 860px)`
+  - `@media (max-width: 580px)`
+- En mobile (`<=860px`):
+  - `.page-bg` desactivado para reducir parpadeo.
+  - `section` sin `backdrop-filter`.
+  - galeria con `overflow-x: auto` + `scroll-snap`.
+  - se ocultan dots de galeria.
 
 ## Guia de edicion por area
 
@@ -39,59 +53,58 @@ Opcion recomendada (servidor local):
 
 - Hero:
   - Nombres de pareja (`header.hero h1`)
-  - Fecha (`.date`)
   - Frase (`.quote`)
-- Ceremonia (dentro de `.events .event-card`):
-  - Hora, lugar, direccion y `href` de `Como llegar`
-- Detalles (dentro de `.details`):
-  - Titulo, texto introductorio y tarjetas
-- RSVP (dentro de `#rsvp`):
-  - Fecha limite y texto del boton final
+- Ceremonia (`.events .event-card`):
+  - hora, lugar, direccion y link `Cómo llegar`
+- Galeria (`#gallery-track`):
+  - agregar/quitar `<figure class="gallery-card">` segun carpeta `galeria/`
+- Vestuario (`.dress-section`):
+  - texto y foto de referencia
+- RSVP (`#rsvp`):
+  - fecha limite y boton final
 
 ### Estilos (`style.css`)
 
 - Variables globales en `:root`.
-- Botones principales en `.btn`.
-- Tarjetas de ceremonia en `.event-card`.
-- Tarjetas de detalles en `.detail-card`.
-- Decoracion floral en `.details::before` y `.details::after`.
-- Breakpoints en `@media (max-width: 860px)` y `@media (max-width: 580px)`.
+- Botones en `.btn`.
+- Tarjetas en `.event-card` y `.detail-card`.
+- Galeria:
+  - `.gallery-track`, `.gallery-card`, `.gallery-viewport`
+  - comportamiento distinto desktop/mobile.
 
-### Logica e interacciones (`script.js`)
+### Logica (`script.js`)
 
-- Countdown: `updateCountdown()` y constante `weddingDate`.
-- Reveal animation: `IntersectionObserver` para `.reveal`.
-- Galeria: `setupCarousel()` + lightbox.
+- Countdown: `updateCountdown()` y `weddingDate`.
+- Reveal: `IntersectionObserver` para `.reveal`.
+- Galeria:
+  - desktop: dots + movimiento por transform + autoplay.
+  - mobile: sin dots, sin autoplay, sin transform del track.
 - RSVP dinamico:
-  - Lee `invitado` desde query string.
+  - Lee `invitado` de query string.
   - Personaliza `#nombre-invitado`.
-  - Construye enlace a Google Forms usando `formBaseUrl` y `campoNombreId`.
+  - Arma enlace a Google Forms con `formBaseUrl` y `campoNombreId`.
 
 ## Reglas de continuidad
 
 - No reintroducir recepcion salvo solicitud explicita.
-- Si cambias lugar/direccion/hora, actualizar tambien el enlace de Google Maps.
-- Mantener estilo romantico/editorial (paleta calida, tipografias actuales).
+- Si cambias lugar/direccion/hora, actualizar tambien Google Maps.
+- Mantener estilo romantico/editorial y paleta verde sobria actual.
 - Probar siempre en desktop y movil.
 
-## Pendiente importante
+## Pendientes importantes
 
-- Existe una inconsistencia de hora:
-  - `index.html` muestra `3:00 PM`.
-  - `script.js` usa `2026-10-18T16:00:00-05:00` para countdown.
-- Definir hora oficial y unificar ambas fuentes.
+1. Inconsistencia de hora:
+   - `index.html`: `3:00 PM`.
+   - `script.js`: `2026-10-18T16:00:00-05:00`.
+   - Unificar hora oficial.
 
-## Recursos externos
-
-- Fuentes: Google Fonts (`Cormorant Garamond`, `Manrope`).
-- Imagenes de galeria: Unsplash.
-- Decoracion floral: URLs externas (fixdate.io).
-
-Si se requiere funcionamiento offline, descargar estos recursos y reemplazar rutas por archivos locales.
+2. Parpadeo residual en algunos moviles:
+   - Ya mitigado en gran parte por ajustes responsive.
+   - Si persiste, recomendado crear versiones de imagen mas livianas para mobile.
 
 ## Checklist minimo antes de cerrar cambios
 
 1. Verificar textos y ortografia.
-2. Probar enlaces clave (`Como llegar`, `Confirmar asistencia`, `Confirmar ahora`).
-3. Revisar que no se rompan countdown, carousel/lightbox y reveal.
+2. Probar enlaces clave (`Cómo llegar`, `Confirmar asistencia`, `Confirmar ahora`).
+3. Revisar countdown, galeria/lightbox y logica de invitado.
 4. Validar visual en desktop y movil.
